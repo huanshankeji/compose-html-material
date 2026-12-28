@@ -13,7 +13,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: huanshankeji/.github/.github/workflows/gradle-gh-pages.yml@e6997a9da801a41cfc15c2c60b336cb333d53370
+    uses: huanshankeji/.github/.github/workflows/gradle-gh-pages.yml@v0.6.0
     with:
       jdk-versions: 17-temurin
       runs-on: ubuntu-latest
