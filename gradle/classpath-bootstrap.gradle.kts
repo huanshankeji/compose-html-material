@@ -10,10 +10,16 @@ extra["repositories"] = fun RepositoryHandler.() {
     Adapted (simplified) from:
     https://github.com/huanshankeji/gradle-common/blob/main/kotlin-common/gradle-library/src/main/kotlin/com/huanshankeji/gitversioning/opensourceconvention/githubpackages/Repository.kt
     */
+    val mavenLocalRepository = mavenLocal()
+    val groupRegex = """com\.huanshankeji(\..+)?"""
     exclusiveContent {
-        forRepository {
-            mavenLocal()
+        forRepositories(mavenLocalRepository)
+        filter {
+            includeVersionByRegex(groupRegex, ".*", """.*-SNAPSHOT""")
         }
+    }
+    exclusiveContent {
+        forRepositories(mavenLocalRepository)
         forRepository {
             /*
             Adapted from:
@@ -30,7 +36,7 @@ extra["repositories"] = fun RepositoryHandler.() {
             }
         }
         filter {
-            includeVersionByRegex("""com\.huanshankeji(\..+)?""", ".*", """.*-dev-commit-[0-9a-f]+.*""")
+            includeVersionByRegex(groupRegex, ".*", """.*-dev-commit-[0-9a-f]+""")
         }
     }
 }
